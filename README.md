@@ -1,6 +1,11 @@
 # METEORA: Rank-free evidence selection for RAG
 
 <p align="center">
+  <a href="https://proceedings.mlr.press/v306/saxena26a.html"><img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/9ccc95b1a4a9ac099227e552ed66a409708c1dec/docs/assets/venues/icml.png" alt="International Conference on Machine Learning" width="168" height="62"></a><br>
+  <a href="https://proceedings.mlr.press/v306/saxena26a.html"><strong>Published at ICML 2026</strong></a>
+</p>
+
+<p align="center">
   <a href="https://umbc.edu/"><img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/5aed5a83b1664ca096b7964ba6c56f080f71578d/docs/assets/affiliations/umbc.png" alt="University of Maryland, Baltimore County" width="88" height="44"></a>
   &nbsp;
   <a href="https://www.osu.edu/"><img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/5aed5a83b1664ca096b7964ba6c56f080f71578d/docs/assets/affiliations/ohio-state.png" alt="The Ohio State University" width="117" height="44"></a>

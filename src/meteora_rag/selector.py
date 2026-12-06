@@ -197,7 +197,8 @@ def statistical_elbow(scores: Sequence[float], z_threshold: float = 1.0) -> Opti
 
     second_diffs = np.diff(diffs)
     if second_diffs.size:
-        return int(np.argmax(second_diffs))
+        # A strong bend can have either sign; rank by its magnitude.
+        return int(np.argmax(np.abs(second_diffs)))
     return 0
 
 

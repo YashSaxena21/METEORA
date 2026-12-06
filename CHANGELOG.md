@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Refresh the package documentation with author affiliations, a shorter quickstart, and the published ICML 2026 citation.
+- No changes to runtime behavior.
+
 ## 0.1.1
 
 - Fix the ECSE fallback to select the largest absolute second-order change in similarity gaps.

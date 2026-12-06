@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "meteora-rag"
-version = "0.1.1"
+version = "0.1.2"
 description = "Rank-free evidence selection and document reranking for retrieval-augmented generation (RAG)."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -79,7 +79,8 @@ Documentation = "https://github.com/YashSaxena21/METEORA/blob/main/docs/api.md"
 Changelog = "https://github.com/YashSaxena21/METEORA/blob/main/CHANGELOG.md"
 Repository = "https://github.com/YashSaxena21/METEORA"
 Issues = "https://github.com/YashSaxena21/METEORA/issues"
-Paper = "https://arxiv.org/abs/2505.16014"
+Paper = "https://proceedings.mlr.press/v306/saxena26a.html"
+Preprint = "https://arxiv.org/abs/2505.16014"
 
 [project.scripts]
 meteora-rag = "meteora_rag.cli:main"

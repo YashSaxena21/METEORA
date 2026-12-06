@@ -1,8 +1,8 @@
 # METEORA: Rank-free evidence selection for RAG
 
 <p align="center">
-  <a href="https://proceedings.mlr.press/v306/saxena26a.html"><img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/9ccc95b1a4a9ac099227e552ed66a409708c1dec/docs/assets/venues/icml.png" alt="International Conference on Machine Learning" width="168" height="62"></a><br>
-  <a href="https://proceedings.mlr.press/v306/saxena26a.html"><strong>Published at ICML 2026</strong></a>
+  <img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/9ccc95b1a4a9ac099227e552ed66a409708c1dec/docs/assets/venues/icml.png" alt="International Conference on Machine Learning" width="168" height="62"><br>
+  <a href="https://proceedings.mlr.press/v306/saxena26a.html"><strong>ICML 2026 proceedings paper</strong></a>
 </p>
 
 <p align="center">
@@ -14,30 +14,23 @@
 </p>
 
 [![PyPI version](https://img.shields.io/pypi/v/meteora-rag)](https://pypi.org/project/meteora-rag/)
-[![Supported Python versions](https://img.shields.io/pypi/pyversions/meteora-rag)](https://pypi.org/project/meteora-rag/)
-[![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-blue)](https://github.com/YashSaxena21/METEORA/blob/main/LICENSE)
+[Try the interactive demo](https://yashsaxena21.github.io/METEORA-web/#demo)
 
-[Project website](https://yashsaxena21.github.io/METEORA-web/) ·
-[Interactive demo](https://yashsaxena21.github.io/METEORA-web/#demo) ·
-[ICML 2026 paper](https://proceedings.mlr.press/v306/saxena26a.html) ·
-[API reference](https://github.com/YashSaxena21/METEORA/blob/main/docs/api.md) ·
-[DPO training guide](https://github.com/YashSaxena21/METEORA/blob/main/docs/training.md) ·
-[Release notes](https://github.com/YashSaxena21/METEORA/blob/main/CHANGELOG.md)
+**Select evidence for retrieval-augmented generation (RAG) without a fixed top-k cutoff.**
+METEORA sits between your retriever and your answer model. Give it a question and
+candidate passages. It uses short instructions called *rationales* to decide what
+evidence to look for and how many passages to keep. You can inspect both the
+instructions and the resulting selection. METEORA does not search your index or
+generate the answer.
 
-**Choose which passages to send to your retrieval-augmented generation (RAG) model.**
-METEORA takes a query and candidate passages from your existing retriever and
-selects evidence without requiring a fixed top-k cutoff. It uses short search
-instructions, called *rationales*, to specify what evidence to look for. You can
-supply your own rationales or generate them with a language model. An optional
-verifier can filter passages before you pass them to an answer model.
+**In the ICML paper (Table 3):** Across six datasets, METEORA averaged **0.93
+evidence recall**, compared with **0.82** for the strongest fixed-top-k baseline.
+Each baseline's cutoff was set to METEORA's average chunk count for that dataset.
+These results use the paper's model setup, not the lightweight example below.
 
-Use METEORA as an alternative to a fixed top-k reranker when you want to inspect
-why passages were selected, such as in legal or policy RAG. The package does not
-retrieve documents from your index or generate the final answer.
+## Quickstart
 
-## Quickstart: select evidence without downloading a model
-
-Requires Python 3.9 or later. The base package uses NumPy.
+Requires Python 3.9 or later. This example needs no API key or model download.
 
 ```bash
 python -m pip install meteora-rag
@@ -54,94 +47,86 @@ passages = [
 ]
 
 selector = MeteoraReranker(HashingEncoder())
-result = selector.trace(
+trace = selector.trace(
     query,
     passages,
     rationales=["Look for assignment restrictions and written consent requirements."],
 )
-print(result.documents)
+print(trace.documents)
 ```
-
-Expected output:
 
 ```text
 ('Assignment requires prior written consent.',)
 ```
 
-The hashing encoder makes this example quick to run. For semantic matching,
-use `SentenceTransformerEncoder` or supply your own embedding model.
+The rationale tells the selector to look for consent requirements, not just
+passages mentioning an agreement. `HashingEncoder` matches shared words; use
+semantic embeddings for real documents.
 
-## Use METEORA with your retrieval pipeline
+## Use it in your pipeline
 
-Pass your retriever's results as strings, `Chunk` objects, dictionaries with
-`text`, `content`, or `page_content`, or objects with a `page_content` or `text`
-attribute.
+Pass your retriever's results to `MeteoraReranker`. It accepts strings and
+document objects such as those with a `page_content` attribute. Pick the method
+that gives you the output you need:
 
-| Method | Use it to |
+| I want to… | Call |
 | --- | --- |
-| `filter(query, documents, ...)` | Pass the selected original documents to your answer model. |
-| `trace(query, documents, ...)` | Inspect rationales, their matching passages, the adaptive cutoff, and any verifier decisions. |
-| `rerank(query, documents, ...)` | Access selected passages with scores and ranks. |
+| Get the selected original documents for my answer model | `filter(query, documents, ...)` |
+| See which rationales matched which passages, plus the cutoff and any verification decisions | `trace(query, documents, ...)` |
+| Get selected passages with scores and ranks | `rerank(query, documents, ...)` |
 
-Selection chooses its own cutoff. If you supply `top_k`, it caps the number of
-results after selection and verification. It does not guarantee that many.
-Without supplied rationales or a generator, the query itself serves as one
-rationale by default, without a language-model call.
+The number of selected passages can vary by query. Set `top_k` only if you need
+an upper limit; it is applied after selection and verification. If you supply
+neither rationales nor a generator, the query itself acts as one rationale by
+default.
 
-### Add model-backed components
+### Choose models for your task
 
-| Extra | What it enables |
-| --- | --- |
-| `sentence-transformers` | Semantic embeddings for evidence selection. |
-| `hf` | Hugging Face language models for rationale generation and verification. |
-| `training` | Direct Preference Optimization (DPO) for training a rationale generator. |
+| Task | Install extra | Start here |
+| --- | --- | --- |
+| Match passages by meaning | `sentence-transformers` | [Use a semantic encoder](https://github.com/YashSaxena21/METEORA/blob/main/docs/api.md#encoders) |
+| Generate rationales automatically | `hf` and `sentence-transformers` for this example | [Run the return-policy example](https://github.com/YashSaxena21/METEORA/blob/main/examples/return_policy.py) |
+| Check selected evidence | `hf` for the included Hugging Face example | [Run the verification example](https://github.com/YashSaxena21/METEORA/blob/main/examples/verify_evidence.py) |
+| Train a rationale generator with preference pairs | `training` | [Follow the DPO training guide](https://github.com/YashSaxena21/METEORA/blob/main/docs/training.md) |
+
+For example, install both semantic embeddings and Hugging Face model support:
 
 ```bash
 python -m pip install "meteora-rag[sentence-transformers,hf]"
 ```
 
-Start with the [return-policy example](https://github.com/YashSaxena21/METEORA/blob/main/examples/return_policy.py)
-for a complete pipeline with semantic embeddings and rationale generation, or
-try the [verification example](https://github.com/YashSaxena21/METEORA/blob/main/examples/verify_evidence.py).
-Model-backed components load weights separately. The package does not ship a
-preference-tuned METEORA checkpoint.
-
-The [DPO training guide](https://github.com/YashSaxena21/METEORA/blob/main/docs/training.md)
-shows how to prepare preferred and rejected rationale examples, train a model,
-and load the result.
+Model weights are loaded separately. The package does not include a
+preference-tuned METEORA checkpoint. See the
+[API reference](https://github.com/YashSaxena21/METEORA/blob/main/docs/api.md)
+to plug in your own models or configure selection.
 
 ## How selection works
 
-1. **Pair:** Match each rationale to its most similar passage.
-2. **Pool:** Average the rationale embeddings, score candidate passages against
-   that average, and choose a cutoff from changes in the scores.
-3. **Expand (optional):** Include neighboring chunks for context when the input
-   is an ordered document. Leave expansion off for unrelated passages.
-4. **Verify (optional):** Check selected passages for relevance and violations
-   of the rationale's rejection rules. Verification is not independent fact-checking.
-
-The [API reference](https://github.com/YashSaxena21/METEORA/blob/main/docs/api.md)
-covers configuration, input formats, outputs, and custom model integrations.
+1. Match each rationale to its most similar passage.
+2. Score all passages against the average rationale embedding. Use changes in
+   those scores to choose an adaptive cutoff and combine that selection with
+   the individual matches.
+3. Optionally include neighboring chunks when the passages are from the same
+   ordered document.
+4. Optionally verify selected passages for relevance and check the rationales'
+   rejection rules before sending evidence to the answer model. Verification
+   is not independent fact-checking.
 
 ## Command line
 
-Run `meteora-rag --help` for available commands. To split a document into chunks
-of up to 256 words with a 25-word overlap:
+Run `meteora-rag --help` to list commands. For example, prepare a text document
+for selection by splitting it into chunks of up to 256 words, with a 25-word overlap:
 
 ```bash
 meteora-rag chunk document.txt --chunk-size 256 --overlap 25 --output chunks.json
 ```
 
-See the [examples](https://github.com/YashSaxena21/METEORA/blob/main/examples/README.md)
-for selection, generation, verification, and training commands.
+The [examples guide](https://github.com/YashSaxena21/METEORA/blob/main/examples/README.md)
+shows how to use the resulting chunks and run the other commands.
 
-## License and citation
+## Citation
 
-METEORA is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-Third-party marks, models, and datasets are subject to their respective terms.
-See [attribution details](https://github.com/YashSaxena21/METEORA/blob/main/ATTRIBUTION.md).
-
-If you use METEORA in research, cite the [published ICML 2026 paper](https://proceedings.mlr.press/v306/saxena26a.html):
+If you use METEORA in research, cite the published ICML 2026 paper:
 
 ```bibtex
 @inproceedings{pmlr-v306-saxena26a,
@@ -156,5 +141,12 @@ If you use METEORA in research, cite the [published ICML 2026 paper](https://pro
   url = {https://proceedings.mlr.press/v306/saxena26a.html}
 }
 ```
+
+## License
+
+METEORA is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Third-party marks, models, and datasets retain their own terms. See
+[attribution](https://github.com/YashSaxena21/METEORA/blob/main/ATTRIBUTION.md) and
+[release notes](https://github.com/YashSaxena21/METEORA/blob/main/CHANGELOG.md).
 
 <sub><em>Author affiliations as listed in the paper, not endorsements. The work is unrelated to the coauthor’s role at eBay.</em></sub>

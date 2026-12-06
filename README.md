@@ -1,12 +1,12 @@
 # METEORA: Rank-free evidence selection for RAG
 
 <p align="center">
-  <a href="https://umbc.edu/"><img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/5aed5a83b1664ca096b7964ba6c56f080f71578d/docs/assets/affiliations/umbc.png" alt="University of Maryland, Baltimore County" width="96"></a>
-  <a href="https://www.osu.edu/"><img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/5aed5a83b1664ca096b7964ba6c56f080f71578d/docs/assets/affiliations/ohio-state.png" alt="The Ohio State University" width="128"></a>
-  <a href="https://www.ebayinc.com/"><img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/5aed5a83b1664ca096b7964ba6c56f080f71578d/docs/assets/affiliations/ebay.png" alt="eBay Inc." width="76"></a>
+  <a href="https://umbc.edu/"><img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/5aed5a83b1664ca096b7964ba6c56f080f71578d/docs/assets/affiliations/umbc.png" alt="University of Maryland, Baltimore County" width="88" height="44"></a>
+  &nbsp;
+  <a href="https://www.osu.edu/"><img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/5aed5a83b1664ca096b7964ba6c56f080f71578d/docs/assets/affiliations/ohio-state.png" alt="The Ohio State University" width="117" height="44"></a>
+  &nbsp;
+  <a href="https://www.ebayinc.com/"><img src="https://raw.githubusercontent.com/YashSaxena21/METEORA/5aed5a83b1664ca096b7964ba6c56f080f71578d/docs/assets/affiliations/ebay.png" alt="eBay Inc." width="70" height="44"></a>
 </p>
-
-<p align="center"><em>Author affiliations as listed in the paper, not endorsements. The work is unrelated to the coauthor’s role at eBay.</em></p>
 
 [![PyPI version](https://img.shields.io/pypi/v/meteora-rag)](https://pypi.org/project/meteora-rag/)
 [![Supported Python versions](https://img.shields.io/pypi/pyversions/meteora-rag)](https://pypi.org/project/meteora-rag/)
@@ -151,3 +151,5 @@ If you use METEORA in research, cite the [published ICML 2026 paper](https://pro
   url = {https://proceedings.mlr.press/v306/saxena26a.html}
 }
 ```
+
+<sub><em>Author affiliations as listed in the paper, not endorsements. The work is unrelated to the coauthor’s role at eBay.</em></sub>

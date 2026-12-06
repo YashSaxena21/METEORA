@@ -37,6 +37,31 @@ class SelectorTest(unittest.TestCase):
         self.assertEqual(statistical_elbow([0.9]), 0)
         self.assertEqual(statistical_elbow([0.9, 0.8]), 1)
 
+    def test_statistical_elbow_fallback_uses_curvature_magnitude(self):
+        # Gaps are 0.25, 0.20, 0.05. None passes z > 1, so the
+        # larger absolute change is the second one (-0.15, not -0.05).
+        self.assertEqual(statistical_elbow([1.0, 0.75, 0.55, 0.50]), 1)
+
+    def test_statistical_elbow_prefers_first_significant_gap(self):
+        self.assertEqual(statistical_elbow([1.0, 0.99, 0.98, 0.10, 0.0]), 2)
+
+    def test_selector_pools_through_the_absolute_curvature_cutoff(self):
+        chunks = ["chunk zero", "chunk one", "chunk two", "chunk three"]
+        encoder = StaticEncoder()
+        encoder.vectors.update(
+            {
+                chunk: [score, np.sqrt(1 - score**2)]
+                for chunk, score in zip(chunks, (1.0, 0.75, 0.55, 0.50))
+            }
+        )
+        result = MeteoraSelector(encoder, expansion_window=0).select(
+            chunks=chunks, rationales=["assignment rationale"]
+        )
+
+        self.assertEqual(result.details.pairing_indices, [0])
+        self.assertEqual(result.details.pooled_indices, [0, 1])
+        self.assertEqual(result.selected_indices, [0, 1])
+
     def test_empty_rationales_returns_empty_selection(self):
         selector = MeteoraSelector(StaticEncoder(), expansion_window=1)
 

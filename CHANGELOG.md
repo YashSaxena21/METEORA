@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Fix the ECSE fallback to select the largest absolute second-order change in similarity gaps.
+- Add a no-model-download quickstart, project artwork, and direct demo, API, and training links.
+- Update package metadata for evidence selection, document reranking, and legal RAG.
+
 ## 0.1.0 — 2026-11-04
 
 Initial package release as `meteora-rag`, imported as `meteora_rag`.

@@ -95,8 +95,10 @@ For example, install both semantic embeddings and Hugging Face model support:
 python -m pip install "meteora-rag[sentence-transformers,hf]"
 ```
 
-Model weights are loaded separately. The package does not include a
-preference-tuned METEORA checkpoint. See the
+The PyPI package does not bundle model weights. Download
+[METEORA’s DPO-tuned rationale generator (Qwen2.5-7B)](https://huggingface.co/yashsaxena21/METEORA-Qwen2.5-7B-MAUD-DPO)
+from Hugging Face or get the [checkpoint bundle on GitHub](https://github.com/YashSaxena21/METEORA/releases/tag/checkpoint-qwen25-7b-maud-dpo-v1).
+Both include an evidence-selection quickstart; use `--base-only` to run without DPO. See the
 [API reference](https://github.com/YashSaxena21/METEORA/blob/main/docs/api.md)
 to plug in your own models or configure selection.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Link to the Hugging Face checkpoint hub from the PyPI description and Project links.
+- No changes to runtime behavior.
+
 ## 0.1.2
 
 - Refresh the package documentation with author affiliations, a shorter quickstart, and the published ICML 2026 citation.

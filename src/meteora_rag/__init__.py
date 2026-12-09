@@ -89,4 +89,4 @@ __all__ = [
     "write_preference_jsonl",
 ]
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
